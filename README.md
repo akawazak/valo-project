@@ -129,14 +129,11 @@ Android cannot use the Windows Riot lockfile, tray, desktop overlay, local game 
 
 For the current architecture, supported API surface, and security boundaries, read the [Android security and Riot API plan](docs/ANDROID_SECURITY_AND_RIOT_API_PLAN.md).
 
-## What's new in 0.5.34
+## What's new in 0.5.35
 
-- Open VALORANT 13.10 recordings in Replay Theater and see more recorded utility, including Cypher wires, Killjoy activations, and moving projectiles.
-- Jump from fights and takeaways in the Map tab into the saved replay.
-- Place and move pieces directly on the Tactics Board, or start a play from the current replay frame.
-- Use the shop on a signed-in Riot Client account while its Riot ID is unavailable. Renew eligible saved accounts with **Renew all**.
+Replay Theater on Windows now opens VALORANT 13.11 recordings. Existing 13.10 recordings still work. If a saved match showed an unsupported replay error, open it again after updating.
 
-[Read the release notes](.github/release-notes/v0.5.34.md) · [Try a recorded round in your browser](https://vanta-vault-app.vercel.app/#replay)
+[Read the release notes](.github/release-notes/v0.5.35.md) · [Try a recorded round in your browser](https://vanta-vault-app.vercel.app/#replay)
 
 ## Development
 
