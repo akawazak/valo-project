@@ -108,16 +108,15 @@ fn watch_backend_sources(directory: &Path) -> Option<SystemTime> {
 
 // vrfkit (Apache-2.0) reads VALORANT .vrf replays for the round replay
 // player. It ships as a second sidecar, built once from a pinned commit.
-const VRFKIT_GIT: &str = "https://github.com/SunkenInTime/vrfkit";
-const VRFKIT_REV: &str = "4dfdd2137808b5a0cc6c35d7d0e178ec421b4110";
-const VRFKIT_PATCH_FILENAME: &str = "patches/vrfkit-13.10.patch";
+const VRFKIT_GIT: &str = "https://github.com/yakisoba0728/vrfkit";
+const VRFKIT_REV: &str = "db3989fb610a746e88da9ec91b09783175e3d7ba";
+const VRFKIT_VERSION: &str = "0.9.0";
 
 fn ensure_replay_parser(project_dir: &Path, target_dir: &Path) {
     println!("cargo:rerun-if-env-changed=VANTAVAULT_VRFKIT_EXE");
-    println!("cargo:rerun-if-changed={VRFKIT_PATCH_FILENAME}");
     let binary_path = target_dir.join("vrfkit-x86_64-pc-windows-msvc.exe");
     let stamp_path = target_dir.join("vrfkit.rev");
-    let revision = format!("{VRFKIT_REV}+13.10.1");
+    let revision = format!("{VRFKIT_REV}+v{VRFKIT_VERSION}");
     let current = binary_path.exists()
         && fs::read_to_string(&stamp_path).is_ok_and(|rev| rev.trim() == revision);
     if current {
@@ -148,22 +147,6 @@ fn ensure_replay_parser(project_dir: &Path, target_dir: &Path) {
         .status()
         .expect("failed to select the pinned vrfkit source");
     assert!(status.success(), "failed to check out vrfkit");
-    let patch = project_dir.join(VRFKIT_PATCH_FILENAME);
-    let already_patched = Command::new("git")
-        .args(["apply", "--reverse", "--check"])
-        .arg(&patch)
-        .current_dir(&source)
-        .output()
-        .is_ok_and(|output| output.status.success());
-    if !already_patched {
-        let status = Command::new("git")
-            .arg("apply")
-            .arg(&patch)
-            .current_dir(&source)
-            .status()
-            .expect("failed to apply the vrfkit compatibility update");
-        assert!(status.success(), "failed to patch vrfkit for 13.10");
-    }
     let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".to_string());
     let mut command = Command::new(cargo);
     command.args([
